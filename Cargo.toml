@@ -1,0 +1,4 @@
+[workspace]
+members = ["api", "app", "data", "domain"]
+
+resolver = "3"

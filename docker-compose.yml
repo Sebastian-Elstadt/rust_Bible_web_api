@@ -1,0 +1,23 @@
+services:
+  db:
+    container_name: bybel_db
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - bybel_data:/var/lib/postgresql/data
+    networks:
+      - bybel_net
+    ports:
+      - 127.0.0.1:8001:5432
+
+networks:
+  bybel_net:
+    external: true
+
+volumes:
+  bybel_data:
+    external: true
